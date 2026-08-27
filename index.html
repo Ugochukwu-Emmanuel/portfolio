@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Makes the website display properly on phones and tablets -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ugochukwu Emmanuel | Portfolio</title>
+
+    <meta name="description" content="Ugochukwu Emmanuel is a full stack web developer building clean, responsive and user-friendly websites and applications. View my projects and get in touch.">
+
+    <!-- Open Graph tags: control how this page looks when shared on
+         LinkedIn, Twitter/X, WhatsApp, Facebook, etc. -->
+    <meta property="og:title" content="Ugochukwu Emmanuel | Portfolio">
+    <meta property="og:description" content="Full stack web developer building clean, responsive and user-friendly websites and applications.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="images/portfolio.jpg">
+
+    <!-- Twitter Card tags: same idea, specifically for Twitter/X previews -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ugochukwu Emmanuel | Portfolio">
+    <meta name="twitter:description" content="Full stack web developer building clean, responsive and user-friendly websites and applications.">
+    <meta name="twitter:image" content="images/portfolio.jpg">
+
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         HEADER / NAVIGATION
+         ========================= -->
+    <header>
+        <nav>
+            <a href="#home" class="logo">
+                Ugochukwu Emmanuel
+            </a>
+
+            <button
+                type="button"
+                id="menuButton"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="mainMenu"
+            >
+                ☰
+            </button>
+
+            <ul id="mainMenu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- =========================
+         MAIN CONTENT
+         ========================= -->
+    <main>
+
+        <!-- =========================
+             HERO SECTION
+             ========================= -->
+        <section id="home" aria-labelledby="hero-title">
+
+            <p>Hello, I'm</p>
+
+            <h1 id="hero-title">
+                Ugochukwu Emmanuel
+            </h1>
+
+            <p>
+                A passionate full stack web developer building clean, responsive and user-friendly websites and applications
+            </p>
+            <div>
+                <a href="#projects">
+                    View My Projects
+                </a>
+
+                <a href="#contact">
+                    Contact Me
+                </a>
+
+                <a href="documents/Ugochukwu-Emmanuel-CV.pdf"
+                    download
+                    class="btn">
+                    Download CV
+                </a>
+
+                <a href="https://github.com/Ugochukwu-Emmanuel"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn">
+                    GitHub
+                </a>
+
+                <a href="mailto:oparaeemmanuel@gmail.com" class="btn">
+                    Email Me
+                </a>
+
+            </div>
+            
+        </section>
+
+
+        <!-- =========================
+             ABOUT SECTION
+             ========================= -->
+        <section id="about" aria-labelledby="about-title">
+
+            <h2 id="about-title">About Me</h2>
+
+            <div class="about-content">
+
+                <div class="about-text">
+
+                    <p>
+                        I am a mathematics graduate and aspiring full stack web
+                        developer, passionate about creating clean, responsive
+                        and user-friendly websites and applications.
+                    </p>
+
+                    <p>
+                        I enjoy combining analytical thinking with web technologies
+                        to build practical digital experiences.
+                    </p>
+
+                </div>
+
+                <div class="about-highlight">
+
+                    <h3>What I Bring</h3>
+
+                    <ul>
+                        <li>Analytical problem-solving</li>
+                        <li>Responsive web development</li>
+                        <li>Attention to detail</li>
+                        <li>Continuous learning</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             SKILLS SECTION
+             ========================= -->
+        <section id="skills" aria-labelledby="skills-title">
+
+            <h2 id="skills-title">My Skills</h2>
+
+            <ul>
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>Node.js & Express</li>
+                <li>Responsive Web Design</li>
+                <li>Git and GitHub</li>
+                <li>Problem Solving</li>
+                <li>React</li>
+                <li>MySQL</li>
+                <li>REST APIs</li>
+                <li>Payment Gateway Integration</li>
+                <li>API Integration</li>
+            </ul>
+
+        </section>
+
+
+        <!-- =========================
+             SERVICES SECTION
+             ========================= -->
+        <section id="services" aria-labelledby="services-title">
+
+            <h2 id="services-title">My Services</h2>
+
+            <div>
+
+                <article>
+                    <h3>Website Development</h3>
+
+                    <p>
+                        Creating modern and responsive websites
+                        for individuals and businesses.
+                    </p>
+                </article>
+
+                <article>
+                    <h3>Website Maintenance</h3>
+
+                    <p>
+                        Updating, improving and maintaining existing
+                        websites.
+                    </p>
+                </article>
+
+                <article>
+                    <h3>Technical Support</h3>
+
+                    <p>
+                        Helping users solve basic technical and
+                        website-related problems.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             PROJECTS SECTION
+             ========================= -->
+        <section id="projects" aria-labelledby="projects-title">
+
+            <h2 id="projects-title">My Projects</h2>
+
+            <div id="projectsContainer"></div>
+            
+        </section>
+
+
+        <!-- =========================
+             CONTACT SECTION
+             ========================= -->
+        <section id="contact" aria-labelledby="contact-title">
+
+            <h2 id="contact-title">Contact Me</h2>
+
+            <form 
+                id="contactForm" 
+                action="https://formspree.io/f/xeajyrkz"
+                method="POST">
+                
+                <div>
+                    <label for="name">Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="email">Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="message">Message</label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="6"
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit">Send Message</button>
+
+                <p id="formMessage" role="status"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+         ========================= -->
+    <footer>
+
+        <p>
+            &copy; 2026 Ugochukwu Emmanuel.
+            All rights reserved.
+        </p>
+
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
