@@ -470,6 +470,21 @@ section > h2 {
     text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
 }
 
+/* On wider desktop screens there's enough room in the dark-tinted
+   portion of the hero to keep the name on one line, so scale the
+   heading down slightly and stop it from wrapping. */
+@media (min-width: 900px) {
+    .hero-text {
+        max-width: 720px;
+    }
+
+    #home h1 {
+        max-width: none;
+        font-size: clamp(2.5rem, 4.4vw, 3.4rem);
+        white-space: nowrap;
+    }
+}
+
 .typed-cursor {
     display: inline-block;
 
