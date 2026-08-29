@@ -1351,24 +1351,25 @@ footer {
     display: none;
 
     position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
+    top: calc(100% + 0.5rem);
+    right: 5%;
+    left: auto;
     z-index: 20;
 
     flex-direction: column;
     gap: 0.25rem;
 
-    width: 100%;
+    width: max-content;
+    max-width: min(240px, 80vw);
 
     margin: 0;
-    padding: 1rem 5% 1.25rem;
+    padding: 0.75rem;
 
     list-style: none;
 
     background-color: var(--surface-color);
-    border-bottom: 1px solid var(--border-color);
-    border-radius: 0 0 var(--border-radius) var(--border-radius);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
     box-shadow: 0 16px 28px rgba(15, 23, 42, 0.16);
 }
 
@@ -1401,14 +1402,16 @@ footer {
         flex-direction: row;
         align-items: center;
         position: static;
+        gap: var(--spacing-sm);
 
         width: auto;
+        max-width: none;
 
         margin: 0;
         padding: 0;
 
         background-color: transparent;
-        border-bottom: none;
+        border: none;
         border-radius: 0;
         box-shadow: none;
     }
