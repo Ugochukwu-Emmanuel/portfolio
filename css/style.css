@@ -8,6 +8,7 @@
     --primary-color: #2563eb;
     --primary-dark: #1d4ed8;
     --secondary-color: #0f172a;
+    --accent-indigo: #4f46e5;
 
     --background-color: #f8fafc;
     --surface-color: #ffffff;
@@ -29,7 +30,23 @@
     --transition: 0.3s ease;
 
     --dot-pattern: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+    --dot-pattern-light: radial-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1px);
     --dot-pattern-size: 24px 24px;
+
+    /* Fine grain texture used to give gradients a less "flat CSS" feel */
+    --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.035 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    --grain-size: 180px 180px;
+
+    /* Ambient corner blooms reused across sections so the page reads as one
+       continuous atmosphere rather than stacked flat-colored blocks. The
+       "a" and "b" variants mirror each other so the bloom alternates sides
+       as you scroll down the page. */
+    --ambient-a:
+        radial-gradient(circle 620px at 4% -8%, rgba(37, 99, 235, 0.07), transparent 55%),
+        radial-gradient(circle 680px at 104% 108%, rgba(79, 70, 229, 0.05), transparent 55%);
+    --ambient-b:
+        radial-gradient(circle 620px at 104% -8%, rgba(79, 70, 229, 0.06), transparent 55%),
+        radial-gradient(circle 680px at -4% 108%, rgba(37, 99, 235, 0.05), transparent 55%);
 }
 
 
@@ -300,12 +317,15 @@ section > h2 {
     overflow: hidden;
 
     background-image:
-        radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.14), transparent 55%),
-        radial-gradient(circle at 85% 0%, rgba(37, 99, 235, 0.10), transparent 50%),
-        linear-gradient(160deg, rgba(37, 99, 235, 0.06) 0%, rgba(248, 250, 252, 0) 55%),
+        radial-gradient(circle 640px at 10% 8%, rgba(37, 99, 235, 0.22), transparent 60%),
+        radial-gradient(circle 560px at 92% -6%, rgba(79, 70, 229, 0.18), transparent 58%),
+        radial-gradient(circle 520px at 78% 78%, rgba(37, 99, 235, 0.09), transparent 55%),
+        radial-gradient(circle 900px at 20% 115%, rgba(15, 23, 42, 0.05), transparent 60%),
+        linear-gradient(180deg, rgba(248, 250, 252, 0) 0%, rgba(248, 250, 252, 0.94) 88%),
+        var(--grain),
         var(--dot-pattern);
-    background-size: auto, auto, auto, var(--dot-pattern-size);
-    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+    background-size: auto, auto, auto, auto, auto, var(--grain-size), var(--dot-pattern-size);
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
 }
 
 #home::before {
@@ -533,8 +553,9 @@ section > h2 {
 
 #about {
     background-color: var(--surface-color);
-    background-image: var(--dot-pattern);
-    background-size: var(--dot-pattern-size);
+    background-image: var(--ambient-a), var(--dot-pattern);
+    background-size: auto, var(--dot-pattern-size);
+    background-repeat: no-repeat, repeat;
 }
 
 
@@ -672,6 +693,13 @@ section > h2 {
    9. SKILLS SECTION
    ======================================== */
 
+#skills {
+    background-color: var(--background-color);
+    background-image: var(--ambient-b), var(--dot-pattern);
+    background-size: auto, var(--dot-pattern-size);
+    background-repeat: no-repeat, repeat;
+}
+
 #skills ul {
     display: grid;
     grid-template-columns: 1fr;
@@ -732,6 +760,9 @@ section > h2 {
 
 #services {
     background-color: var(--background-color);
+    background-image: var(--ambient-a), var(--dot-pattern);
+    background-size: auto, var(--dot-pattern-size);
+    background-repeat: no-repeat, repeat;
 }
 
 #services > div {
@@ -826,8 +857,9 @@ section > h2 {
 
 #projects {
     background-color: var(--surface-color);
-    background-image: var(--dot-pattern);
-    background-size: var(--dot-pattern-size);
+    background-image: var(--ambient-b), var(--dot-pattern);
+    background-size: auto, var(--dot-pattern-size);
+    background-repeat: no-repeat, repeat;
 }
 
 #projectsContainer {
@@ -1005,8 +1037,9 @@ section > h2 {
 
 #contact {
     background-color: var(--surface-color);
-    background-image: var(--dot-pattern);
-    background-size: var(--dot-pattern-size);
+    background-image: var(--ambient-a), var(--dot-pattern);
+    background-size: auto, var(--dot-pattern-size);
+    background-repeat: no-repeat, repeat;
 }
 
 #contact > p,
@@ -1114,6 +1147,13 @@ footer {
 
     color: white;
     background-color: var(--secondary-color);
+    background-image:
+        radial-gradient(circle 600px at 90% -40%, rgba(79, 70, 229, 0.30), transparent 60%),
+        radial-gradient(circle 500px at 5% 130%, rgba(37, 99, 235, 0.20), transparent 55%),
+        linear-gradient(160deg, #0f172a 0%, #0b1220 100%),
+        var(--dot-pattern-light);
+    background-size: auto, auto, auto, var(--dot-pattern-size);
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
 }
 
 .footer-content {
