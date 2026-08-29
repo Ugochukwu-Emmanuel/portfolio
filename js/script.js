@@ -50,9 +50,9 @@ const projects = [
         description: "A simple calculator for performing basic mathematical operations.",
         technologies: ["HTML", "CSS", "JavaScript"],
         image: "images/calculator.jpg",
-        github: "https://github.com/Ugochukwu-Emmanuel/calculator",
-        demo: "#",
-        status: "in-progress"
+        github: "https://github.com/Ugochukwu-Emmanuel/calculator-app",
+        demo: "https://ugochukwu-emmanuel.github.io/calculator-app/",
+        status: "live"
     },
 
     {
@@ -200,6 +200,7 @@ const emailInput = document.querySelector("#email");
 const messageInput = document.querySelector("#message");
 
 const formMessage = document.querySelector("#formMessage");
+const submitButton = document.querySelector("#submitButton");
 
 const formAction = contactForm.getAttribute("action");
 
@@ -270,6 +271,12 @@ contactForm.addEventListener("submit", function (event) {
 
         const formData = new FormData(contactForm);
 
+        // Show a loading state so the user knows something is
+        // happening, and can't accidentally submit the form twice
+        // while the request is still in flight.
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending...";
+
         fetch(formAction, {
             method: "POST",
             body: formData,
@@ -299,11 +306,166 @@ contactForm.addEventListener("submit", function (event) {
             formMessage.textContent =
                 "Network error. Please try again.";
 
+        })
+        .finally(function () {
+
+            // Always restore the button, whether the request
+            // succeeded, failed, or hit a network error.
+            submitButton.disabled = false;
+            submitButton.textContent = "Send Message";
+
         });
 
     }
 
 });
+
+
+// ========================================
+// REDUCED MOTION CHECK
+// Shared by the typing effect and the
+// scroll-reveal animations below.
+// ========================================
+
+const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+
+// ========================================
+// HERO NAME TYPING EFFECT
+// ========================================
+
+const typedNameEl = document.querySelector("#typedName");
+
+if (typedNameEl) {
+
+    const fullName = "Ugochukwu Emmanuel";
+
+    if (prefersReducedMotion) {
+
+        // Skip the animation entirely; just show the full name.
+        typedNameEl.textContent = fullName;
+
+    } else {
+
+        let charIndex = 0;
+
+        // Clear the pre-filled name (shown by default for no-JS /
+        // slow-JS users) before animating it back in.
+        typedNameEl.textContent = "";
+
+        function typeNextChar() {
+
+            if (charIndex <= fullName.length) {
+
+                typedNameEl.textContent = fullName.slice(0, charIndex);
+                charIndex++;
+
+                setTimeout(typeNextChar, 80);
+
+            }
+
+        }
+
+        typeNextChar();
+
+    }
+
+}
+
+
+// ========================================
+// ACTIVE NAV LINK ON SCROLL
+// ========================================
+
+const sections = document.querySelectorAll("main section[id]");
+const navLinks = document.querySelectorAll("#mainMenu a");
+
+const navObserver = new IntersectionObserver(function (entries) {
+
+    for (const entry of entries) {
+
+        if (entry.isIntersecting) {
+
+            const id = entry.target.getAttribute("id");
+
+            for (const link of navLinks) {
+
+                link.classList.toggle(
+                    "active",
+                    link.getAttribute("href") === `#${id}`
+                );
+
+            }
+
+        }
+
+    }
+
+}, {
+    // Treat a section as "current" once it's near the top of the
+    // viewport, just below the sticky header.
+    rootMargin: "-40% 0px -55% 0px"
+});
+
+for (const section of sections) {
+    navObserver.observe(section);
+}
+
+
+// ========================================
+// SCROLL-REVEAL ANIMATIONS
+// ========================================
+
+if (!prefersReducedMotion) {
+
+    const revealTargets = document.querySelectorAll(
+        ".about-content, #skills li, #services article, #projectsContainer article, #contact form"
+    );
+
+    // Stagger repeated grid items (skills, services, projects) so they
+    // animate in sequence rather than all appearing at once.
+    const staggeredGroups = document.querySelectorAll(
+        "#skills ul, #services > div, #projectsContainer"
+    );
+
+    for (const group of staggeredGroups) {
+
+        const items = group.children;
+
+        for (let i = 0; i < items.length; i++) {
+            items[i].style.setProperty("--reveal-index", i);
+        }
+
+    }
+
+    for (const target of revealTargets) {
+        target.classList.add("reveal");
+    }
+
+    const revealObserver = new IntersectionObserver(function (entries, observer) {
+
+        for (const entry of entries) {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("reveal-visible");
+                observer.unobserve(entry.target);
+
+            }
+
+        }
+
+    }, {
+        threshold: 0.15
+    });
+
+    for (const target of revealTargets) {
+        revealObserver.observe(target);
+    }
+
+}
 
 
 
