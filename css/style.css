@@ -313,34 +313,15 @@ section > h2 {
     position: relative;
     overflow: hidden;
 
-    background-color: #161f36;
-    background-image:
-        radial-gradient(circle 820px at 8% 10%, rgba(59, 130, 246, 0.4), transparent 65%),
-        radial-gradient(circle 560px at 44% 96%, rgba(99, 102, 241, 0.22), transparent 60%),
-        var(--grain),
-        var(--dot-pattern-light);
-    background-size: auto, auto, var(--grain-size), var(--dot-pattern-size);
-    background-repeat: no-repeat, no-repeat, repeat, repeat;
-    background-blend-mode: normal, normal, soft-light, normal;
+    /* Fallback shown for a moment while the photo loads. */
+    background-color: #0b1220;
 }
 
-#home::before {
-    content: "";
-    position: absolute;
-    width: 300px;
-    height: 300px;
-    top: 10%;
-    right: -100px;
-    border-radius: 50%;
-    background-color: rgba(37, 99, 235, 0.16);
-    filter: blur(10px);
-    pointer-events: none;
-    z-index: 1;
-}
-
-/* ---- Hero portrait: the profile photo bleeds in from the right edge
-   and dissolves into the gradient toward the text, so it reads as part
-   of the background rather than a photo dropped on top of it. ---- */
+/* ---- Hero portrait: the photo is now the entire hero background,
+   not a panel to one side. A cinematic scrim sits on top of it —
+   dark and opaque behind the text, thinning out to the right so the
+   photo itself still reads clearly — the way an executive-bio hero
+   on a premium studio site is typically treated. ---- */
 
 .hero-portrait {
     position: absolute;
@@ -348,13 +329,6 @@ section > h2 {
     z-index: 0;
     overflow: hidden;
     pointer-events: none;
-
-    /* The fade lives on the container, not the image, so the photo
-       AND its darkening overlay (::after) dissolve into the background
-       together across one continuous gradient — no hard edge where a
-       clipped box used to end. */
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 40%, black 70%);
-    mask-image: linear-gradient(90deg, transparent 0%, transparent 40%, black 70%);
 }
 
 .hero-portrait img {
@@ -363,7 +337,7 @@ section > h2 {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 20%;
+    object-position: center 15%;
 }
 
 .hero-portrait::after {
@@ -371,45 +345,33 @@ section > h2 {
     position: absolute;
     inset: 0;
     background-image:
-        linear-gradient(160deg, rgba(37, 99, 235, 0.28) 0%, rgba(15, 23, 42, 0.46) 100%),
-        linear-gradient(0deg, rgba(8, 12, 24, 0.6) 0%, transparent 30%),
-        radial-gradient(ellipse 120% 90% at 70% 45%, transparent 50%, rgba(5, 8, 16, 0.5) 100%);
-    mix-blend-mode: multiply;
-}
-
-/* Below 768px the photo fills the full-width hero (as it did before),
-   so it stays at its natural cover crop. From 768px up, the hero-text
-   needs its own space on the left, so the image is confined to a
-   right-hand strip instead of being stretched to cover the whole
-   (much wider) section — that stretching was over-zooming the face
-   and pushing more of it under the darkening overlay. */
-@media (min-width: 768px) {
-    .hero-portrait img,
-    .hero-portrait::after {
-        inset: 0 0 0 auto;
-        left: auto;
-        width: 58%;
-    }
-
-    .hero-portrait::after {
-        background-image:
-            linear-gradient(160deg, rgba(37, 99, 235, 0.22) 0%, rgba(15, 23, 42, 0.36) 100%),
-            linear-gradient(0deg, rgba(8, 12, 24, 0.5) 0%, transparent 30%),
-            radial-gradient(ellipse 120% 90% at 70% 45%, transparent 55%, rgba(5, 8, 16, 0.4) 100%);
-    }
+        linear-gradient(100deg,
+            rgba(6, 10, 20, 0.95) 0%,
+            rgba(8, 13, 26, 0.88) 26%,
+            rgba(9, 15, 30, 0.6) 46%,
+            rgba(10, 16, 32, 0.22) 64%,
+            rgba(10, 16, 32, 0.08) 100%),
+        linear-gradient(0deg, rgba(4, 7, 15, 0.55) 0%, transparent 32%),
+        linear-gradient(185deg, rgba(37, 99, 235, 0.18) 0%, transparent 45%),
+        var(--grain);
+    background-size: auto, auto, auto, var(--grain-size);
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+    background-blend-mode: normal, normal, normal, soft-light;
 }
 
 @media (max-width: 767px) {
-    .hero-portrait {
-        -webkit-mask-image: linear-gradient(0deg, transparent 0%, transparent 8%, black 60%);
-        mask-image: linear-gradient(0deg, transparent 0%, transparent 8%, black 60%);
-    }
-
     .hero-portrait::after {
         background-image:
-            linear-gradient(160deg, rgba(37, 99, 235, 0.26) 0%, rgba(15, 23, 42, 0.42) 100%),
-            linear-gradient(180deg, rgba(8, 12, 24, 0.78) 0%, rgba(8, 12, 24, 0.4) 46%, transparent 66%),
-            linear-gradient(0deg, rgba(8, 12, 24, 0.6) 0%, transparent 30%);
+            linear-gradient(180deg,
+                rgba(6, 10, 20, 0.55) 0%,
+                rgba(6, 10, 20, 0.72) 38%,
+                rgba(6, 10, 20, 0.93) 68%,
+                rgba(6, 10, 20, 0.97) 100%),
+            linear-gradient(185deg, rgba(37, 99, 235, 0.16) 0%, transparent 45%),
+            var(--grain);
+        background-size: auto, auto, var(--grain-size);
+        background-repeat: no-repeat, no-repeat, repeat;
+        background-blend-mode: normal, normal, soft-light;
     }
 }
 
@@ -429,34 +391,40 @@ section > h2 {
     }
 }
 
-.hero-text > p:first-child,
-.hero-text > h1,
-.hero-text > p:not(:first-child),
+.hero-badge,
+.hero-eyebrow,
+#home h1,
+.hero-desc,
 .hero-buttons {
     animation: hero-fade-up 0.7s ease both;
 }
 
-.hero-text > p:first-child {
+.hero-badge {
     animation-delay: 0s;
 }
 
-.hero-text > h1 {
+.hero-eyebrow {
     animation-delay: 0.1s;
 }
 
-.hero-text > p:not(:first-child) {
-    animation-delay: 0.25s;
+#home h1 {
+    animation-delay: 0.2s;
+}
+
+.hero-desc {
+    animation-delay: 0.35s;
 }
 
 .hero-buttons {
-    animation-delay: 0.4s;
+    animation-delay: 0.5s;
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-    .hero-text > p:first-child,
-    .hero-text > h1,
-    .hero-text > p:not(:first-child),
+    .hero-badge,
+    .hero-eyebrow,
+    #home h1,
+    .hero-desc,
     .hero-buttons {
         animation: none;
     }
@@ -472,7 +440,39 @@ section > h2 {
     text-align: left;
 }
 
-.hero-text p:first-child {
+/* Small pill announcing availability — the kind of detail a company
+   scanning the page for "can I reach out to this person" wants to
+   see immediately, without digging into the About section. */
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    margin-bottom: var(--spacing-sm);
+    padding: 0.4rem 0.9rem;
+
+    color: #d7e6ff;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.hero-badge::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background-color: #34d399;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+    flex-shrink: 0;
+}
+
+.hero-eyebrow {
     margin-bottom: var(--spacing-xs);
 
     color: #93c5fd;
@@ -531,12 +531,13 @@ section > h2 {
     }
 }
 
-.hero-text > p {
+.hero-desc {
     max-width: 560px;
     margin-bottom: var(--spacing-sm);
     font-size: 1.1rem;
     line-height: 1.8;
     color: rgba(226, 232, 240, 0.92);
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
 }
 
 .hero-buttons {
