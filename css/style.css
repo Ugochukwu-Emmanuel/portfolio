@@ -1795,6 +1795,32 @@ header.scrolled #menuButton {
 
     #mainMenu a {
         padding: 0;
+
+        /* #mainMenu a's own ID-specificity rule (needed so the mobile
+           dropdown card, which is always solid white, always gets dark
+           text) otherwise beats the plain "nav ul a" rule meant for
+           this floating desktop header — which was making every link
+           except the active one render in the dropdown's dark gray
+           even when sitting directly on the photo. Re-declare the
+           intended colors here, at equal specificity but later in the
+           cascade, so desktop actually gets them back. */
+        color: rgba(255, 255, 255, 0.92);
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    #mainMenu a:hover,
+    #mainMenu a.active {
+        color: #93c5fd;
+    }
+
+    header.scrolled #mainMenu a {
+        color: var(--text-color);
+        text-shadow: none;
+    }
+
+    header.scrolled #mainMenu a:hover,
+    header.scrolled #mainMenu a.active {
+        color: var(--primary-color);
     }
 
     .about-content {
