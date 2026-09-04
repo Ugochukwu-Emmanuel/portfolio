@@ -27,7 +27,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -42,7 +42,8 @@
     <header>
         <nav>
             <a href="#home" class="logo">
-                Ugochukwu Emmanuel
+                <span class="logo-mark" aria-hidden="true">UE</span>
+                <span class="logo-text">Ugochukwu Emmanuel</span>
             </a>
 
             <button
@@ -52,7 +53,9 @@
                 aria-expanded="false"
                 aria-controls="mainMenu"
             >
-                ☰
+                <span class="menu-bar"></span>
+                <span class="menu-bar"></span>
+                <span class="menu-bar"></span>
             </button>
 
             <ul id="mainMenu">
@@ -61,7 +64,7 @@
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#services">Services</a></li>
                 <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
             </ul>
         </nav>
     </header>
@@ -117,6 +120,11 @@
                 </div>
 
             </div>
+
+            <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+                <span class="scroll-cue-line" aria-hidden="true"></span>
+                Scroll
+            </a>
 
         </section>
 

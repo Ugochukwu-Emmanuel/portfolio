@@ -29,6 +29,10 @@
 
     --transition: 0.3s ease;
 
+    --font-display: "Sora", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+
+    --header-height: 70px;
+
     --dot-pattern: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
     --dot-pattern-light: radial-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1px);
     --dot-pattern-size: 24px 24px;
@@ -147,6 +151,8 @@ h2,
 h3 {
     margin-top: 0;
     color: var(--heading-color);
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
 }
 
 h1 {
@@ -183,33 +189,99 @@ a:hover {
    4. HEADER AND NAVIGATION
    ======================================== */
 
+/* The header floats fixed over the hero photo (transparent, with its
+   own soft scrim so nav text stays legible no matter where it falls
+   against the image) and swaps to a solid surface once the page is
+   scrolled past the hero — a common "blends into the hero, then
+   becomes a normal toolbar" treatment on premium studio/portfolio
+   sites. Toggled via a .scrolled class added in script.js. */
 header {
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 1000;
 
-    background-color: var(--surface-color);
+    height: var(--header-height);
+
+    background-image: linear-gradient(180deg, rgba(6, 10, 20, 0.6) 0%, rgba(6, 10, 20, 0.18) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 12px 30px rgba(2, 4, 10, 0.12);
+
+    transition:
+        background-color var(--transition),
+        background-image var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition),
+        backdrop-filter var(--transition);
+}
+
+header.scrolled {
+    background-color: rgba(248, 250, 252, 0.92);
+    background-image: none;
     border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
 }
 
 nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1rem 5%;
+    height: 100%;
+    padding: 0 5%;
     position: relative;
-    background-color: var(--background-color);
-    border-bottom: 1px solid var(--border-color);
 }
 
-nav > a {
-    font-size: 1.25rem;
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.logo-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: 50%;
+
+    background-color: var(--primary-color);
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
     font-weight: 700;
-    color: var(--heading-color);
+    letter-spacing: 0.02em;
 
+    transition: transform var(--transition), box-shadow var(--transition);
 }
 
+.logo:hover .logo-mark {
+    transform: scale(1.08);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
+}
 
+.logo-text {
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.3);
+
+    transition: color var(--transition);
+}
+
+header.scrolled .logo-text {
+    color: var(--heading-color);
+    text-shadow: none;
+}
 
 nav ul {
     display: flex;
@@ -224,15 +296,17 @@ nav ul {
 }
 
 nav ul a {
+    position: relative;
+
+    color: rgba(255, 255, 255, 0.92);
     font-weight: 600;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.3);
+
+    transition: color var(--transition);
 }
 
 nav ul a:hover {
-    color: var(--primary-color);
-}
-
-nav ul a {
-    position: relative;
+    color: #93c5fd;
 }
 
 nav ul a::after {
@@ -242,10 +316,10 @@ nav ul a::after {
     bottom: -6px;
     width: 100%;
     height: 2px;
-    background-color: var(--primary-color);
+    background-color: #93c5fd;
     transform: scaleX(0);
     transform-origin: center;
-    transition: transform var(--transition);
+    transition: transform var(--transition), background-color var(--transition);
 }
 
 nav ul a:hover::after {
@@ -253,11 +327,66 @@ nav ul a:hover::after {
 }
 
 nav ul a.active {
-    color: var(--primary-color);
+    color: #93c5fd;
 }
 
 nav ul a.active::after {
     transform: scaleX(1);
+}
+
+header.scrolled nav ul a {
+    color: var(--text-color);
+    text-shadow: none;
+}
+
+header.scrolled nav ul a:hover,
+header.scrolled nav ul a.active {
+    color: var(--primary-color);
+}
+
+header.scrolled nav ul a::after {
+    background-color: var(--primary-color);
+}
+
+/* "Let's Talk" is marked up as the header's one call-to-action, so it
+   should read as a button, not just another text link. */
+#mainMenu a.nav-cta {
+    padding: 0.55rem 1.2rem;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(4px);
+
+    transition:
+        background-color var(--transition),
+        border-color var(--transition),
+        color var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+#mainMenu a.nav-cta::after {
+    content: none;
+}
+
+#mainMenu a.nav-cta:hover {
+    color: var(--secondary-color);
+    background-color: #ffffff;
+    border-color: #ffffff;
+    transform: translateY(-2px);
+}
+
+header.scrolled #mainMenu a.nav-cta {
+    color: #ffffff;
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+}
+
+header.scrolled #mainMenu a.nav-cta:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: translateY(-2px);
 }
 
 
@@ -301,12 +430,12 @@ section > h2 {
    ======================================== */
 
 #home {
-    min-height: calc(100vh - 70px);
+    min-height: 100vh;
 
     display: flex;
     align-items: center;
 
-    padding-top: var(--spacing-xl);
+    padding-top: calc(var(--header-height) + var(--spacing-lg));
     padding-right: 5%;
     padding-bottom: var(--spacing-xl);
     padding-left: 5%;
@@ -470,6 +599,23 @@ section > h2 {
     background-color: #34d399;
     box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
     flex-shrink: 0;
+
+    animation: badge-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes badge-pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+    }
+    50% {
+        box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-badge::before {
+        animation: none;
+    }
 }
 
 .hero-eyebrow {
@@ -550,7 +696,7 @@ section > h2 {
     width: 100%;
 }
 
-#home a {
+.hero-buttons a {
     display: inline-block;
     padding: 0.8rem 1.5rem;
     border: 2px solid var(--primary-color);
@@ -572,46 +718,120 @@ section > h2 {
         flex-direction: column;
     }
 
-    #home a {
+    .hero-buttons a {
         width: 100%;
     }
 
 }
 
-#home a:hover {
+.hero-buttons a:hover {
     transform: translateY(-3px);
 }
 
 /* Primary button: solid fill, used for the single most important
-   call to action (View My Projects). */
-#home a.btn-primary {
+   call to action (View My Projects). Given a resting glow (not just
+   on hover) so it reads as the clear default action at a glance. */
+.hero-buttons a.btn-primary {
     color: white;
     background-color: var(--primary-color);
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
 }
 
-#home a.btn-primary:hover {
+.hero-buttons a.btn-primary:hover {
     color: white;
 
     background-color: var(--primary-dark);
     border-color: var(--primary-dark);
 
-    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.45);
 }
 
 /* Secondary button: outlined, used for every other action so they
    read as supporting links rather than competing for attention.
    Styled light/glassy here since it sits over the dark hero photo. */
-#home a.btn-secondary {
+.hero-buttons a.btn-secondary {
     color: #ffffff;
     background-color: rgba(255, 255, 255, 0.06);
     border-color: rgba(255, 255, 255, 0.55);
     backdrop-filter: blur(6px);
 }
 
-#home a.btn-secondary:hover {
+.hero-buttons a.btn-secondary:hover {
     color: var(--secondary-color);
     background-color: #ffffff;
     border-color: #ffffff;
+}
+
+/* Small scroll invitation anchored to the bottom of the hero — a
+   quiet, premium detail rather than a functional necessity. */
+.scroll-cue {
+    position: absolute;
+    left: 50%;
+    bottom: var(--spacing-md);
+    z-index: 1;
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    animation: hero-fade-up 0.7s ease both;
+    animation-delay: 0.75s;
+    transition: color var(--transition);
+}
+
+.scroll-cue:hover {
+    color: #ffffff;
+}
+
+.scroll-cue-line {
+    position: relative;
+    overflow: hidden;
+
+    width: 1px;
+    height: 32px;
+
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent);
+}
+
+.scroll-cue-line::after {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(180deg, transparent, #93c5fd, transparent);
+
+    animation: scroll-cue-move 2s ease-in-out infinite;
+}
+
+@keyframes scroll-cue-move {
+    to {
+        top: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-cue-line::after {
+        animation: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .scroll-cue {
+        display: none;
+    }
 }
 
 
@@ -1364,10 +1584,17 @@ footer {
     background: transparent;
     border: none;
 
-    color: var(--heading-color);
+    color: #ffffff;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.3);
 
     font-size: 1.5rem;
     cursor: pointer;
+    transition: color var(--transition);
+}
+
+header.scrolled #menuButton {
+    color: var(--heading-color);
+    text-shadow: none;
 }
 
 #mainMenu {
@@ -1406,6 +1633,39 @@ footer {
     padding: 0.5rem;
 
     text-align: center;
+
+    /* The dropdown card is always solid white regardless of the
+       header's transparent/scrolled state, so its links need their
+       own always-dark color rather than inheriting nav ul a's
+       state-dependent (often white) color. */
+    color: var(--text-color);
+    text-shadow: none;
+}
+
+#mainMenu a:hover,
+#mainMenu a.active {
+    color: var(--primary-color);
+}
+
+#mainMenu a::after {
+    background-color: var(--primary-color);
+}
+
+/* Inside the mobile dropdown, the card is always solid white, so the
+   CTA should always read as a filled button there too, regardless of
+   whether the header itself is transparent or scrolled. */
+#mainMenu a.nav-cta {
+    margin-top: 0.25rem;
+    color: #ffffff;
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+#mainMenu a.nav-cta:hover {
+    color: #ffffff;
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: none;
 }
 
 

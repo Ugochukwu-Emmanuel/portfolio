@@ -158,6 +158,24 @@ for (const project of projects) {
 
 
 // ========================================
+// SCROLL-AWARE HEADER
+// Transparent glass header while the hero photo is showing at the
+// top of the page; switches to a solid surface once the person
+// scrolls past it.
+// ========================================
+
+const siteHeader = document.querySelector("header");
+const SCROLL_HEADER_THRESHOLD = 40;
+
+function updateHeaderOnScroll() {
+    siteHeader.classList.toggle("scrolled", window.scrollY > SCROLL_HEADER_THRESHOLD);
+}
+
+updateHeaderOnScroll();
+window.addEventListener("scroll", updateHeaderOnScroll, { passive: true });
+
+
+// ========================================
 // MOBILE NAVIGATION
 // ========================================
 
