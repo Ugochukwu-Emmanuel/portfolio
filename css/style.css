@@ -48,6 +48,14 @@
         linear-gradient(rgba(147, 197, 253, 0.16) 1px, transparent 1px);
     --grid-size: 46px 46px;
 
+    /* Glowing blobs: soft, large, edgeless radial blooms with no
+       baked-in position (no "at X% Y%"), so background-position can
+       animate them wandering around independently of each other. */
+    --blob-a: radial-gradient(circle 420px, rgba(37, 99, 235, 0.22), transparent 70%);
+    --blob-b: radial-gradient(circle 380px, rgba(99, 102, 241, 0.18), transparent 70%);
+    --blob-a-soft: radial-gradient(circle 460px, rgba(37, 99, 235, 0.14), transparent 70%);
+    --blob-b-soft: radial-gradient(circle 420px, rgba(99, 102, 241, 0.11), transparent 70%);
+
     /* Fine grain texture used to give gradients a less "flat CSS" feel */
     --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.035 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
     --grain-size: 180px 180px;
@@ -611,7 +619,33 @@ section > h2 {
     z-index: 1;
 }
 
-/* ---- Moving grid: sits above the photo/scrim but below the text
+/* ---- Glowing blobs: sit between the photo and the grid (same
+   z-index 0, DOM order controls paint order), wandering slowly
+   behind the grid lines. Masked the same way as the grid so the glow
+   stays concentrated on the dark side. ---- */
+.hero-blobs {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image: var(--blob-a), var(--blob-b);
+    background-repeat: no-repeat, no-repeat;
+
+    -webkit-mask-image: linear-gradient(90deg, black 0%, black 32%, transparent 62%);
+    mask-image: linear-gradient(90deg, black 0%, black 32%, transparent 62%);
+
+    animation: blob-drift-1 26s ease-in-out infinite;
+}
+
+@media (max-width: 767px) {
+    .hero-blobs {
+        -webkit-mask-image: linear-gradient(0deg, black 0%, black 55%, transparent 85%);
+        mask-image: linear-gradient(0deg, black 0%, black 55%, transparent 85%);
+    }
+}
+
+/* ---- Moving grid: sits above the photo/blobs but below the text
    (z-index 0, same as .hero-portrait, but later in the DOM so it
    paints on top of it) — a faint techy line grid that drifts slowly,
    masked so it's concentrated over the dark left side and fades out
@@ -756,14 +790,42 @@ section > h2 {
     }
 }
 
+/* ---- Glowing blobs: two blooms wander independently along their own
+   loose, non-mechanical loops (not a straight back-and-forth) so the
+   pair never looks like it's moving in lockstep. Sections use a
+   slightly different duration each so, on a long scroll, no two are
+   ever perfectly in sync either. ---- */
+@keyframes blob-drift-1 {
+    0%   { background-position: 10% 20%, 82% 68%; }
+    28%  { background-position: 68% 8%,  22% 82%; }
+    58%  { background-position: 38% 78%, 66% 18%; }
+    82%  { background-position: 82% 46%, 14% 40%; }
+    100% { background-position: 10% 20%, 82% 68%; }
+}
+
+@keyframes blob-drift-2 {
+    0%   { background-position: 86% 14%, 12% 76%; }
+    30%  { background-position: 24% 30%, 70% 88%; }
+    60%  { background-position: 54% 84%, 30% 24%; }
+    85%  { background-position: 12% 62%, 78% 46%; }
+    100% { background-position: 86% 14%, 12% 76%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+    .hero-blobs,
     .hero-grid,
     #about::before,
+    #about::after,
     #skills::before,
+    #skills::after,
     #services::before,
+    #services::after,
     #projects::before,
+    #projects::after,
     #contact::before,
-    footer::before {
+    #contact::after,
+    footer::before,
+    footer::after {
         animation: none !important;
     }
 }
@@ -1026,6 +1088,63 @@ footer::before {
 
 footer::before {
     background-image: var(--grid-pattern-light);
+}
+
+/* ---- Glowing blobs, layered in behind the grid via ::after (the
+   grid already owns ::before on these elements). Light sections get
+   the softer blob variant so it doesn't overpower a mostly-white UI;
+   the dark footer gets the fuller-strength one, matching how the
+   grid itself goes light-on-dark there. Each section uses a slightly
+   different keyframe/duration pairing so, scrolled past quickly or
+   slowly, no two sections ever breathe in exact sync. ---- */
+#about::after,
+#skills::after,
+#services::after,
+#projects::after,
+#contact::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image: var(--blob-a-soft), var(--blob-b-soft);
+    background-repeat: no-repeat, no-repeat;
+}
+
+footer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image: var(--blob-a), var(--blob-b);
+    background-repeat: no-repeat, no-repeat;
+}
+
+#about::after {
+    animation: blob-drift-1 32s ease-in-out infinite;
+}
+
+#skills::after {
+    animation: blob-drift-2 27s ease-in-out infinite;
+}
+
+#services::after {
+    animation: blob-drift-1 30s ease-in-out infinite;
+}
+
+#projects::after {
+    animation: blob-drift-2 24s ease-in-out infinite;
+}
+
+#contact::after {
+    animation: blob-drift-1 29s ease-in-out infinite;
+}
+
+footer::after {
+    animation: blob-drift-2 34s ease-in-out infinite;
 }
 
 #about {
