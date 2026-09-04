@@ -434,18 +434,37 @@ for (const section of sections) {
 
 // ========================================
 // SCROLL-REVEAL ANIMATIONS
+// Three flavors, applied to different kinds
+// of content so the page doesn't feel like
+// one animation copy-pasted everywhere:
+//   .reveal      -> fade + rise   (cards, form, footer)
+//   .reveal-text -> blur + rise   (eyebrows, headings)
+//   .reveal-pop  -> bouncy scale  (icons)
 // ========================================
 
 if (!prefersReducedMotion) {
 
-    const revealTargets = document.querySelectorAll(
-        ".about-content, #skills li, #services article, #projectsContainer article, #contact form"
+    const fadeTargets = document.querySelectorAll(
+        ".about-content, .about-stat, .check-list li, " +
+        "#skills li, #services article, #projectsContainer article, " +
+        "#contact form, .footer-content, .footer-divider, .footer-copyright"
     );
 
-    // Stagger repeated grid items (skills, services, projects) so they
-    // animate in sequence rather than all appearing at once.
+    const textTargets = document.querySelectorAll(
+        ".section-eyebrow, main section > h2"
+    );
+
+    const popTargets = document.querySelectorAll(
+        ".service-icon, .check-list svg"
+    );
+
+    // Stagger repeated groups (skills, services, projects, stats, the
+    // "what I bring" checklist) so items animate in sequence rather
+    // than all appearing at once. Custom properties inherit down to
+    // child elements, so setting --reveal-index on each <li> here is
+    // enough for its icon (.reveal-pop) to pick up the same delay.
     const staggeredGroups = document.querySelectorAll(
-        "#skills ul, #services > div, #projectsContainer"
+        "#skills ul, #services > div, #projectsContainer, .about-stats, .check-list"
     );
 
     for (const group of staggeredGroups) {
@@ -458,9 +477,61 @@ if (!prefersReducedMotion) {
 
     }
 
-    for (const target of revealTargets) {
+    for (const target of fadeTargets) {
         target.classList.add("reveal");
     }
+
+    for (const target of textTargets) {
+        target.classList.add("reveal-text");
+    }
+
+    for (const target of popTargets) {
+        target.classList.add("reveal-pop");
+    }
+
+    // Counts a stat number up from 0 once it scrolls into view, e.g.
+    // "12+" or "5". Non-numeric stats (like "B.Sc.") are left alone —
+    // they just fade/rise in with the rest of the card.
+    function animateStatCount(statEl) {
+
+        const numberEl = statEl.querySelector(".about-stat-number");
+
+        if (!numberEl) return;
+
+        const raw = numberEl.textContent.trim();
+        const match = raw.match(/^(\d+)(.*)$/);
+
+        if (!match) return;
+
+        const target = parseInt(match[1], 10);
+        const suffix = match[2];
+        const duration = 1000;
+        const startTime = performance.now();
+
+        function tick(now) {
+
+            const progress = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+
+            numberEl.textContent = Math.round(eased * target) + suffix;
+
+            if (progress < 1) {
+                requestAnimationFrame(tick);
+            } else {
+                numberEl.textContent = raw;
+            }
+
+        }
+
+        requestAnimationFrame(tick);
+
+    }
+
+    const allRevealTargets = [
+        ...fadeTargets,
+        ...textTargets,
+        ...popTargets
+    ];
 
     const revealObserver = new IntersectionObserver(function (entries, observer) {
 
@@ -469,6 +540,11 @@ if (!prefersReducedMotion) {
             if (entry.isIntersecting) {
 
                 entry.target.classList.add("reveal-visible");
+
+                if (entry.target.classList.contains("about-stat")) {
+                    animateStatCount(entry.target);
+                }
+
                 observer.unobserve(entry.target);
 
             }
@@ -479,8 +555,56 @@ if (!prefersReducedMotion) {
         threshold: 0.15
     });
 
-    for (const target of revealTargets) {
+    for (const target of allRevealTargets) {
         revealObserver.observe(target);
+    }
+
+}
+
+
+// ========================================
+// HERO PHOTO PARALLAX
+// A subtle drift as the page scrolls, just
+// enough to feel alive without being gimmicky.
+// ========================================
+
+if (!prefersReducedMotion) {
+
+    const heroPhoto = document.querySelector(".hero-portrait img");
+    const heroSection = document.querySelector("#home");
+
+    if (heroPhoto && heroSection) {
+
+        let ticking = false;
+
+        function updateHeroParallax() {
+
+            const rect = heroSection.getBoundingClientRect();
+
+            // rect.top is 0 at the very top of the page and goes
+            // increasingly negative as the hero scrolls up and out of
+            // view — a small fraction of that gives a bounded drift
+            // (it naturally approaches its max right as the section
+            // runs out of visible height, so the slight zoom below
+            // never has to cover a large gap).
+            if (rect.bottom > 0 && rect.top < window.innerHeight) {
+                const offset = rect.top * 0.08;
+                heroPhoto.style.transform = `translateY(${offset}px) scale(1.1)`;
+            }
+
+            ticking = false;
+
+        }
+
+        window.addEventListener("scroll", function () {
+
+            if (!ticking) {
+                requestAnimationFrame(updateHeroParallax);
+                ticking = true;
+            }
+
+        }, { passive: true });
+
     }
 
 }
