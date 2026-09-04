@@ -37,6 +37,17 @@
     --dot-pattern-light: radial-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1px);
     --dot-pattern-size: 24px 24px;
 
+    /* Moving grid: two 1px line layers (vertical + horizontal) that
+       get nudged diagonally by exactly one cell via the grid-drift
+       keyframes, so the tiling loops with no visible seam. */
+    --grid-pattern:
+        linear-gradient(90deg, rgba(37, 99, 235, 0.07) 1px, transparent 1px),
+        linear-gradient(rgba(37, 99, 235, 0.07) 1px, transparent 1px);
+    --grid-pattern-light:
+        linear-gradient(90deg, rgba(147, 197, 253, 0.16) 1px, transparent 1px),
+        linear-gradient(rgba(147, 197, 253, 0.16) 1px, transparent 1px);
+    --grid-size: 46px 46px;
+
     /* Fine grain texture used to give gradients a less "flat CSS" feel */
     --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.035 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
     --grain-size: 180px 180px;
@@ -459,6 +470,18 @@ main {
 section {
     padding: var(--spacing-xl) var(--spacing-sm);
     scroll-margin-top: 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Every non-hero section gets animated glow blobs via ::before/::after
+   (added below, per section). Those are absolutely positioned, which
+   would otherwise paint above plain static content — so direct
+   children are explicitly lifted onto their own stacking layer to
+   stay on top, without touching their existing grid/flex layout. */
+main section:not(#home) > * {
+    position: relative;
+    z-index: 1;
 }
 
 section > h2 {
@@ -588,6 +611,33 @@ section > h2 {
     z-index: 1;
 }
 
+/* ---- Moving grid: sits above the photo/scrim but below the text
+   (z-index 0, same as .hero-portrait, but later in the DOM so it
+   paints on top of it) — a faint techy line grid that drifts slowly,
+   masked so it's concentrated over the dark left side and fades out
+   before it reaches the face. ---- */
+.hero-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image: var(--grid-pattern-light);
+    background-size: var(--grid-size);
+
+    -webkit-mask-image: linear-gradient(90deg, black 0%, black 32%, transparent 62%);
+    mask-image: linear-gradient(90deg, black 0%, black 32%, transparent 62%);
+
+    animation: grid-drift 24s linear infinite;
+}
+
+@media (max-width: 767px) {
+    .hero-grid {
+        -webkit-mask-image: linear-gradient(0deg, black 0%, black 55%, transparent 85%);
+        mask-image: linear-gradient(0deg, black 0%, black 55%, transparent 85%);
+    }
+}
+
 @keyframes hero-fade-up {
     from {
         opacity: 0;
@@ -694,6 +744,27 @@ section > h2 {
 @media (prefers-reduced-motion: reduce) {
     .hero-badge::before {
         animation: none;
+    }
+}
+
+/* ---- Moving grid keyframes: shifts both line layers by exactly one
+   cell diagonally, so the loop is seamless. Shared by the hero grid
+   and the section/footer grids below. ---- */
+@keyframes grid-drift {
+    to {
+        background-position: var(--grid-size) var(--grid-size);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-grid,
+    #about::before,
+    #skills::before,
+    #services::before,
+    #projects::before,
+    #contact::before,
+    footer::before {
+        animation: none !important;
     }
 }
 
@@ -918,6 +989,44 @@ section > h2 {
 /* ========================================
    8. ABOUT SECTION
    ======================================== */
+
+/* ---- Moving grid, echoed into every content section (and the
+   footer) as a subtler companion to the hero's version. Painted via
+   a negative z-index child so it sits above the section's own
+   background but behind all of its actual content, and never has to
+   compete with card shadows or hover states for stacking. ---- */
+#about,
+#skills,
+#services,
+#projects,
+#contact,
+footer {
+    position: relative;
+    z-index: 0;
+    overflow: hidden;
+}
+
+#about::before,
+#skills::before,
+#services::before,
+#projects::before,
+#contact::before,
+footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image: var(--grid-pattern);
+    background-size: var(--grid-size);
+
+    animation: grid-drift 30s linear infinite;
+}
+
+footer::before {
+    background-image: var(--grid-pattern-light);
+}
 
 #about {
     background-color: var(--surface-color);
