@@ -57,12 +57,12 @@ const projects = [
 
     {
         name: "Task Manager",
-        description: "A simple application for creating and managing daily tasks.",
-        technologies: ["HTML", "CSS", "JavaScript"],
+        description: "A full stack task management application for creating, tracking, and organizing daily tasks, with a React front end and a Node.js/Express REST API backed by MySQL.",
+        technologies: ["HTML", "CSS", "JavaScript", "React", "Node.js", "Express", "MySQL"],
         image: "images/task-manager.jpg",
         github: "https://github.com/Ugochukwu-Emmanuel/task-manager",
         demo: "#",
-        status: "in-progress"
+        status: "live"
     }
 ];
 
