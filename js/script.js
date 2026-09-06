@@ -61,7 +61,7 @@ const projects = [
         technologies: ["HTML", "CSS", "JavaScript", "React", "Node.js", "Express", "MySQL"],
         image: "images/task-manager.jpg",
         github: "https://github.com/Ugochukwu-Emmanuel/task-manager",
-        demo: "#",
+        demo: "https://ugo-taskmanager.vercel.app",
         status: "live"
     }
 ];
